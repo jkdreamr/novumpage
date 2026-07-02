@@ -1,0 +1,132 @@
+.section {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: clamp(130px, 18vh, 220px) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Ambient cursor light that reveals the programme names. */
+.spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    260px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(176, 196, 230, 0.14),
+    rgba(176, 196, 230, 0.04) 42%,
+    transparent 70%
+  );
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 28% 34%, rgba(8, 8, 10, 0.5), rgba(8, 8, 10, 0) 62%);
+}
+
+/* ── Copy ─────────────────────────────────────────────────────── */
+.copy {
+  max-width: min(90vw, 640px);
+}
+.title {
+  font-size: clamp(3.4rem, 13vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+  color: var(--fg);
+  white-space: nowrap;
+  margin-bottom: clamp(22px, 4vh, 38px);
+}
+.lede {
+  max-width: 34ch;
+  font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.5rem);
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+.support {
+  max-width: 34ch;
+  font-size: clamp(0.98rem, 0.92rem + 0.35vw, 1.12rem);
+  color: var(--silver-dim);
+}
+
+/* ── Programme names, revealed by the light ───────────────────── */
+.spots {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  z-index: 1;
+}
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.hotBtn {
+  padding: 10px;
+}
+.hotLabel {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+  opacity: 0.06;
+  transition: opacity 0.4s ease;
+}
+.hotBtn:hover .hotLabel,
+.hotBtn:focus-visible .hotLabel {
+  opacity: 1 !important;
+}
+
+/* Touch: no light, keep the names quietly legible in a clean column. */
+.touch .spots {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  inset: auto;
+  margin-top: 44px;
+}
+.touch .hotspot {
+  position: static;
+  transform: none;
+}
+.touch .hotLabel {
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .section {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .title {
+    font-size: clamp(2.8rem, 15vw, 6rem);
+  }
+  .spots {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    inset: auto;
+    margin-top: 44px;
+  }
+  .hotspot {
+    position: static;
+    transform: none;
+  }
+  .hotLabel {
+    opacity: 0.7;
+  }
+}

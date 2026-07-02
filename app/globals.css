@@ -1,0 +1,221 @@
+/* ───────────────────────────────────────────────────────────────────────
+   NOVUM — GLOBAL STYLES & DESIGN TOKENS
+   A near-monochrome, editorial system. Black / off-white / charcoal / cool
+   silver / restrained glass. No rainbow gradients.
+   ─────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Surface & ink ───────────────────────────────────────────── */
+  --ink: #0a0a0b;            /* base near-black canvas              */
+  --ink-soft: #131316;       /* lifted charcoal                     */
+  --char: #1c1c21;           /* charcoal surface                    */
+  --paper: #ece9e3;          /* warm off-white (Studio inversion)   */
+  --paper-soft: #e0ddd4;
+
+  /* ── Foreground (on dark) ────────────────────────────────────── */
+  --fg: #f5f3ef;             /* off-white primary text              */
+  --fg-2: rgba(245, 243, 239, 0.62);   /* secondary                */
+  --fg-3: rgba(245, 243, 239, 0.34);   /* tertiary / hairline ink  */
+  --silver: #c4c8d0;         /* cool silver accent                  */
+  --silver-dim: #80848d;
+
+  --line: rgba(245, 243, 239, 0.13);
+  --line-strong: rgba(245, 243, 239, 0.26);
+  --glass-fill: rgba(245, 243, 239, 0.045);
+
+  /* ── Navigation foreground (theme-reactive) ──────────────────── */
+  --nav-fg: var(--fg);
+  --nav-fg-dim: var(--fg-2);
+  --nav-line: var(--line);
+  --focus: #cfd6de;
+  --selection-bg: #f5f3ef;
+  --selection-fg: #0a0a0b;
+
+  /* ── Type ────────────────────────────────────────────────────── */
+  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ── Rhythm ──────────────────────────────────────────────────── */
+  --gutter: clamp(20px, 5.5vw, 76px);
+  --measure: 40ch;
+  --maxw: 1560px;
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 0.6s;
+
+  /* ── Layers ──────────────────────────────────────────────────── */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-rail: 40;
+  --z-nav: 50;
+  --z-overlay: 100;
+
+  color-scheme: dark;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Lenis drives smooth scroll; keep native behaviour out of the way. */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.28vw, 1.12rem);
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Content sits above the fixed WebGL canvas and grain. */
+#main {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Focus ─────────────────────────────────────────────────────── */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+/* ── Accessibility helpers ─────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: var(--z-overlay);
+  padding: 10px 16px;
+  background: var(--fg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-offset: 2px;
+}
+
+/* ── Live grain / atmosphere overlay ───────────────────────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  will-change: transform;
+  animation: grain-shift 7s steps(6) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-2%, 4%); }
+  80% { transform: translate(5%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Reduced motion: a calm, intentional, still site ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain {
+    animation: none;
+  }
+}

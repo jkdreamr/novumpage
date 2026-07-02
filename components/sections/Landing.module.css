@@ -1,0 +1,61 @@
+.section {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(120px, 20vh, 220px) var(--gutter) clamp(40px, 8vh, 80px);
+  isolation: isolate;
+}
+
+/* Soft floor scrim keeps the wordmark legible over the brightest glass. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0) 42%);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30ch);
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(24px, 5vw, 80px);
+  width: 100%;
+}
+
+.title {
+  font-size: clamp(3.6rem, 17vw, 16rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: var(--fg);
+  text-shadow: 0 6px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lede {
+  font-size: clamp(1rem, 0.92rem + 0.5vw, 1.3rem);
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  color: var(--silver);
+  padding-bottom: clamp(6px, 1.5vh, 18px);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 20px;
+  }
+  .title {
+    font-size: clamp(3.6rem, 19vw, 8rem);
+  }
+  .lede {
+    max-width: 32ch;
+    padding-bottom: 0;
+  }
+}

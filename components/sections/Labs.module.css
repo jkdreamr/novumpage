@@ -1,0 +1,111 @@
+.section {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+  padding: clamp(130px, 18vh, 220px) var(--gutter) clamp(90px, 14vh, 160px);
+  isolation: isolate;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(66% 60% at 16% 50%, rgba(8, 8, 10, 0.6), rgba(8, 8, 10, 0) 74%);
+}
+
+/* ── Copy column ─────────────────────────────────────────────── */
+.copy {
+  max-width: 40ch;
+}
+.title {
+  font-size: clamp(2.6rem, 7vw, 6.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--fg);
+  margin-bottom: clamp(24px, 4vh, 44px);
+}
+.lede {
+  font-size: clamp(1.05rem, 0.95rem + 0.7vw, 1.45rem);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  margin-bottom: 22px;
+  max-width: 36ch;
+}
+.support {
+  font-size: clamp(0.98rem, 0.92rem + 0.35vw, 1.15rem);
+  letter-spacing: -0.01em;
+  color: var(--silver-dim);
+}
+
+/* ── Capabilities index ──────────────────────────────────────── */
+.modules {
+  list-style: none;
+  justify-self: end;
+  width: 100%;
+  max-width: 30ch;
+}
+.module {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: clamp(14px, 2.4vh, 26px) 0;
+  border-top: 1px solid var(--line);
+  cursor: default;
+}
+.module:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* A hairline that draws in from the left on hover. */
+.moduleRule {
+  width: 0;
+  height: 1px;
+  margin-right: 0;
+  background: var(--fg);
+  transition: width 0.55s var(--ease-out), margin-right 0.55s var(--ease-out);
+}
+
+.moduleWord {
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--silver-dim);
+  transition: color 0.45s var(--ease-soft), transform 0.55s var(--ease-out);
+}
+
+.module:hover .moduleWord {
+  color: var(--fg);
+  transform: translateX(6px);
+}
+.module:hover .moduleRule {
+  width: clamp(24px, 3vw, 48px);
+  margin-right: clamp(16px, 1.6vw, 24px);
+}
+
+@media (max-width: 860px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 8vh, 72px);
+    align-items: start;
+  }
+  .modules {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+/* Touch: keep the words fully legible, skip the hover-only flourish. */
+@media (hover: none) {
+  .moduleWord {
+    color: var(--fg);
+  }
+}
